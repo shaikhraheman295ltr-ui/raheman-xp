@@ -1,10 +1,10 @@
 # Raheman XP — Shaikh Abdul Raheman Gaffar
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-raheman--xp.vercel.app-2f80ed?style=for-the-badge)](https://raheman-xp.vercel.app)
-[![Room](https://img.shields.io/badge/The%20Room-%2Froom-8B5CF6?style=for-the-badge)](https://raheman-xp.vercel.app/room)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-raheman--xp.vercel.app%2Froom-2f80ed?style=for-the-badge)](https://raheman-xp.vercel.app/room)
+[![Desktop](https://img.shields.io/badge/Desktop-%2F-8B5CF6?style=for-the-badge)](https://raheman-xp.vercel.app/?desktop)
 [![GitHub](https://img.shields.io/badge/GitHub-shaikhraheman295ltr--ui-181717?style=for-the-badge&logo=github)](https://github.com/shaikhraheman295ltr-ui)
 
-**🔗 Live Site: https://raheman-xp.vercel.app** · Room: https://raheman-xp.vercel.app/room
+**🔗 Live Site: https://raheman-xp.vercel.app/room** (portfolio always starts in the room) · Desktop only: https://raheman-xp.vercel.app/?desktop
 
 A portfolio you walk into. The page opens on a 3D bedroom at dusk; click the old computer and the camera pushes in until the CRT fills the view, where a Windows‑XP‑style desktop holds the résumé, projects, music, games and a guestbook.
 
@@ -16,8 +16,7 @@ Portfolio of **Shaikh Abdul Raheman Gaffar** — Full‑Stack & Frontend Develop
 
 | Page | URL |
 |---|---|
-| **Live site** | https://raheman-xp.vercel.app |
-| The room (3D portfolio entrance) | https://raheman-xp.vercel.app/room |
+| **Live site (always starts here)** | https://raheman-xp.vercel.app/room |
 | Desktop only | https://raheman-xp.vercel.app/?desktop |
 | GitHub | https://github.com/shaikhraheman295ltr-ui |
 | LinkedIn | https://www.linkedin.com/in/shaikh-a-raheman-6015193a2 |
@@ -86,4 +85,4 @@ python3 gen3.py   # assembles build_room3.py
 
 ---
 
-**Shaikh Abdul Raheman Gaffar** · Latur, Maharashtra, India · shaikhraheman295ltr@gmail.com · [GitHub](https://github.com/shaikhraheman295ltr-ui) · [LinkedIn](https://www.linkedin.com/in/shaikh-a-raheman-6015193a2) · **Live: https://raheman-xp.vercel.app**
+**Shaikh Abdul Raheman Gaffar** · Latur, Maharashtra, India · shaikhraheman295ltr@gmail.com · [GitHub](https://github.com/shaikhraheman295ltr-ui) · [LinkedIn](https://www.linkedin.com/in/shaikh-a-raheman-6015193a2) · **Live: https://raheman-xp.vercel.app/room**

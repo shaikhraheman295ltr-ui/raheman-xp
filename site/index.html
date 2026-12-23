@@ -32,6 +32,11 @@
       addEventListener('pointerdown', skip, { once: true }); addEventListener('keydown', skip, { once: true });
     }
   })();
+  // The portfolio always starts in the room: a bare visit to / lands on /room. Deep links
+  // (/?open=..., /?desktop, /?shot) and the room's Full-screen button (?desktop=1) skip this.
+  (function () {
+    if (location.pathname === '/' && !location.search) location.replace('/room' + location.hash);
+  })();
   // ?shot: surface every failure visibly so a screenshot can't hide it
   (function () {
     if (!/[?&]shot\b/.test(location.search)) return;
