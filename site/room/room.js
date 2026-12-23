@@ -24,7 +24,18 @@ const SLUG = ((location.pathname.match(/^\/hi\/([a-z0-9-]{1,40})\/?$/i) || [])[1
 const siteP = fetch('/api/site').then((r) => (r.ok ? r.json() : Promise.reject())).catch(() => fetch('/data/site.json').then((r) => r.json())).catch(() => ({ settings: {}, projects: [] }));
 const linkP = SLUG ? fetch('/api/link?s=' + encodeURIComponent(SLUG)).then((r) => (r.ok ? r.json() : null)).then((j) => (j && j.ok ? j : null)).catch(() => null) : Promise.resolve(null);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: SHOT });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: SHOT });
+} catch (e) {
+  // No WebGL on this device: don't strand the visitor on the poster — say so, then hand over to the desktop.
+  document.getElementById('loadbar').style.display = 'none';
+  const hEl = document.getElementById('hint');
+  hEl.textContent = 'The 3D room needs WebGL — opening the portfolio…';
+  hEl.classList.add('on');
+  setTimeout(() => { location.href = '/'; }, 1500);
+  throw e;
+}
 renderer.setPixelRatio(DPR);
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -47,11 +58,22 @@ function loadTex(url) {
 }
 const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/draco/');
 const gltfLoader = new GLTFLoader().setDRACOLoader(draco);
-const [meta, gltf, texA] = await Promise.all([
+// One slow or failed asset must never strand the visitor on the poster: settle what we can, fall back
+// for the rest (poster.jpg texture / empty room kept behind the poster photo), and always reach the loop.
+const withTimeout = (p, ms, fb) => Promise.race([p, new Promise((res) => setTimeout(() => res(fb), ms))]);
+const [metaR, gltfR, texAR] = await Promise.allSettled([
   fetch('/room/room.json').then((r) => r.json()).then((m) => { prog.meta = 1; showP(); return m; }),
-  gltfLoader.loadAsync('/room/room.glb', (e) => { if (e.total) { prog.glb = e.loaded / e.total; showP(); } }).then((g) => { prog.glb = 1; showP(); return g; }),
-  loadTex('/room/projA.jpg').then((t) => { prog.a = 1; showP(); return t; }),
+  withTimeout(gltfLoader.loadAsync('/room/room.glb', (e) => { if (e.total) { prog.glb = e.loaded / e.total; showP(); } }).then((g) => { prog.glb = 1; showP(); return g; }), 25000, null),
+  withTimeout(loadTex('/room/projA.jpg').then((t) => { prog.a = 1; showP(); return t; }), 25000, null),
 ]);
+const meta = metaR.status === 'fulfilled' ? metaR.value : await fetch('/room/room.json').then((r) => r.json());
+let gltf = gltfR.status === 'fulfilled' ? gltfR.value : null;
+if (!gltf) { try { gltf = await withTimeout(gltfLoader.loadAsync('/room/room.glb', (e) => { if (e.total) { prog.glb = e.loaded / e.total; showP(); } }).then((g) => { prog.glb = 1; showP(); return g; }), 20000, null); } catch (_) { gltf = null; } }
+const roomOk = !!gltf;
+if (!gltf) gltf = { scene: new THREE.Group() };
+let texA = texAR.status === 'fulfilled' ? texAR.value : null;
+if (!texA) { try { texA = await loadTex('/room/poster.jpg'); prog.a = 1; showP(); } catch (_) { texA = null; } }
+if (!texA) { const c = document.createElement('canvas'); c.width = c.height = 2; c.getContext('2d').fillStyle = '#2a1d14'; c.getContext('2d').fillRect(0, 0, 2, 2); texA = new THREE.CanvasTexture(c); }
 
 function projector(c) {
   const cam = new THREE.PerspectiveCamera(c.fov, 1, PN, PF);
@@ -831,7 +853,7 @@ function frame(now) {
   if (live && now - revealAt > 560) lipCur = 1; else if (!live && lipCur < 0.004) lipCur = 0;
   roomMat.uniforms.uLip.value = lipCur;
   composer.render();
-  if (firstFrame) { firstFrame = false; poster.classList.add('gone'); document.getElementById('loadbar').classList.add('gone'); window.__ready = true; hit('open'); }
+  if (firstFrame) { firstFrame = false; if (roomOk) poster.classList.add('gone'); document.getElementById('loadbar').classList.add('gone'); window.__ready = true; hit('open'); if (!roomOk) hint.classList.add('on'); }
   if (live && now - revealAt > 700) { running = false; return; }
   requestAnimationFrame(frame);
 }
