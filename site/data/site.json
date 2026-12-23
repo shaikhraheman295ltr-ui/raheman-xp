@@ -1,0 +1,269 @@
+{
+ "settings": {
+  "displayName": "Shaikh Abdul Raheman Gaffar",
+  "nickname": "Raheman",
+  "role": "Full-Stack & Frontend Developer · Available for Work",
+  "location": "Latur, Maharashtra, India",
+  "about": "I'm Shaikh Abdul Raheman Gaffar — a second-year Computer Science student (B.Sc. CS, COCSIT Latur) who codes way more than the syllabus asks for. While others memorise theory, I'm shipping full-stack apps, desktop tools, and AI-powered projects. My stack spans both ends of the web — from designing pixel-sharp UIs in React and Next.js to wiring up Node.js backends, databases, and APIs that actually hold up under pressure. Open to freelance projects, collaborations, and full-time opportunities.",
+  "contactEmail": "shaikhraheman295ltr@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/shaikh-a-raheman-6015193a2",
+  "resumePdfUrl": "",
+  "spotifyPlaylist": "https://open.spotify.com/playlist/6rmbRweMbmm9Ne6DOQiwm6",
+  "featured": "zeus-iron-gym"
+ },
+ "projects": [
+  {
+   "id": "kickforge",
+   "title": "Kickforge",
+   "category": "Web App",
+   "year": "2026",
+   "description": "A sleek web app — bold product-forward design with clean layout and smooth user experience.",
+   "url": "https://github.com/shaikhraheman295ltr-ui/kickforge",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/kickforge",
+   "visible": true
+  },
+  {
+   "id": "satellite-storefront",
+   "title": "Satellite Storefront",
+   "category": "Web App",
+   "year": "2026",
+   "description": "SATELLITE - scroll-driven footwear storefront built with Next.js, deployed on Vercel",
+   "url": "https://satellite-storefront.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/satellite-storefront",
+   "visible": true
+  },
+  {
+   "id": "gardenia",
+   "title": "Gardenia",
+   "category": "3D · Python",
+   "year": "2026",
+   "description": "Procedural 3D gardenia bouquet rendered in Python (NumPy + OpenCV + FFmpeg) with a live browser demo",
+   "url": "https://github.com/shaikhraheman295ltr-ui/gardenia",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/gardenia",
+   "visible": true
+  },
+  {
+   "id": "red-rose",
+   "title": "Red Rose",
+   "category": "3D · Python",
+   "year": "2026",
+   "description": "A 3D red rose bouquet built entirely in Python (NumPy + OpenCV + FFmpeg)",
+   "url": "https://red-rose-python.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/red-rose",
+   "visible": true
+  },
+  {
+   "id": "lavender-tulip",
+   "title": "Lavender Tulip",
+   "category": "3D · Python",
+   "year": "2026",
+   "description": "Procedural 3D lavender tulip bouquet rendered in Python (NumPy, OpenCV and FFmpeg), with a live browser demo.",
+   "url": "https://lavender-tulip.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/lavender-tulip",
+   "visible": true
+  },
+  {
+   "id": "abdul-raheman-gaffar-portfolio",
+   "title": "Abdul Raheman Gaffar Portfolio",
+   "category": "Portfolio",
+   "year": "2026",
+   "description": "Personal portfolio website of Shaikh Abdul Raheman Gaffar.",
+   "url": "https://abdul-raheman-gaffar-portfolio.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/abdul-raheman-gaffar-portfolio",
+   "visible": true
+  },
+  {
+   "id": "nokia-cloth-co",
+   "title": "Nokia Cloth Co.",
+   "category": "Web App",
+   "year": "2026",
+   "description": "NOKIA CLOTH CO. — dark brutalist single-page streetwear storefront (SS26). Static HTML/CSS/JS, zero build.",
+   "url": "https://nokia-cloth-co.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/nokia-cloth-co",
+   "visible": true
+  },
+  {
+   "id": "stargazer-lily",
+   "title": "Stargazer Lily",
+   "category": "3D · Python",
+   "year": "2026",
+   "description": "Procedural 3D stargazer lily bouquet rendered with Python, NumPy, OpenCV and FFmpeg. Live demo on Vercel.",
+   "url": "https://github.com/shaikhraheman295ltr-ui/stargazer-lily",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/stargazer-lily",
+   "visible": true
+  },
+  {
+   "id": "portfolio-sarg",
+   "title": "Portfolio Sarg",
+   "category": "Portfolio",
+   "year": "2026",
+   "description": "Personal portfolio website, live on Vercel.",
+   "url": "https://portfolio-sarg.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/portfolio-sarg",
+   "visible": true
+  },
+  {
+   "id": "ar-developer-portfolio",
+   "title": "AR Developer Portfolio",
+   "category": "Portfolio",
+   "year": "2026",
+   "description": "AR Developer Portfolio - React + Vite + Framer Motion",
+   "url": "https://prt-theta.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/ar-developer-portfolio",
+   "visible": true
+  },
+  {
+   "id": "zeus-iron-gym",
+   "title": "Zeus Iron Gym",
+   "category": "Web App",
+   "year": "2026",
+   "description": "Premium brutalist gym website with video backgrounds, WebGL aurora, and GSAP animations",
+   "url": "https://zeus-iron-gym.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/zeus-iron-gym",
+   "visible": true
+  },
+  {
+   "id": "happy-birthday-tree",
+   "title": "Happy Birthday Tree",
+   "category": "Web App",
+   "year": "2026",
+   "description": "Interactive birthday tree site, live on Vercel.",
+   "url": "https://happy-birthday-tree-swart.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/happy-birthday-tree",
+   "visible": true
+  },
+  {
+   "id": "keyforge-store",
+   "title": "Keyforge Store",
+   "category": "Web App",
+   "year": "2026",
+   "description": "Keyboard store built with TypeScript, live on Vercel.",
+   "url": "https://github.com/shaikhraheman295ltr-ui/keyforge-store",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/keyforge-store",
+   "visible": true
+  },
+  {
+   "id": "spiderman-bnd",
+   "title": "Spiderman BND",
+   "category": "Web App",
+   "year": "2026",
+   "description": "Spiderman-themed site built with TypeScript, live on Vercel.",
+   "url": "https://spiderman-bnd-nine.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/spiderman-bnd",
+   "visible": true
+  },
+  {
+   "id": "news-website",
+   "title": "News Website",
+   "category": "News",
+   "year": "2026",
+   "description": "NewsFlash - Real-time news aggregator",
+   "url": "https://news-website-luffy6.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/news-website",
+   "visible": true
+  },
+  {
+   "id": "gravyaaard",
+   "title": "Gravyaaard",
+   "category": "Web App",
+   "year": "2026",
+   "description": "Gravyaaard — a spooky web experiment, live on Vercel.",
+   "url": "https://gravyaaard.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/gravyaaard",
+   "visible": true
+  },
+  {
+   "id": "aureon",
+   "title": "Aureon",
+   "category": "Web App",
+   "year": "2026",
+   "description": "AUREON — Private Architectural Worlds. A luxury architecture brand website built with Next.js, GSAP, Three.js, and Framer Motion.",
+   "url": "https://github.com/shaikhraheman295ltr-ui/aureon",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/aureon",
+   "visible": true
+  },
+  {
+   "id": "drive-mad-game",
+   "title": "Drive Mad Game",
+   "category": "Game",
+   "year": "2026",
+   "description": "Drive Mad - Enhanced Driving Game with Visual Effects",
+   "url": "https://drive-mad-game-neon.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/drive-mad-game",
+   "visible": true
+  },
+  {
+   "id": "portfolio",
+   "title": "Portfolio",
+   "category": "Portfolio",
+   "year": "2026",
+   "description": "Premium dark-themed portfolio website with sticky card projects showcase",
+   "url": "https://portofolio3-chi.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/portfolio",
+   "visible": true
+  },
+  {
+   "id": "nexus-dashboard",
+   "title": "Nexus Dashboard",
+   "category": "Dashboard",
+   "year": "2026",
+   "description": "PC gaming dashboard with strict black/grey palette, animated task cards and real-time stats layout.",
+   "url": "https://github.com/shaikhraheman295ltr-ui/nexus-dashboard",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/nexus-dashboard",
+   "visible": true
+  },
+  {
+   "id": "police-chase",
+   "title": "Police Chase",
+   "category": "Game",
+   "year": "2026",
+   "description": "HTML project by Shaikh Abdul Raheman Gaffar — see the repo and live demo.",
+   "url": "https://police-chase-two.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/police-chase",
+   "visible": true
+  },
+  {
+   "id": "tempus",
+   "title": "Tempus",
+   "category": "E-Commerce",
+   "year": "2026",
+   "description": "Luxury timepiece e-commerce - Next.js 14, GSAP, Lenis, canvas autoplay hero",
+   "url": "https://tempus-gold.vercel.app",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/tempus",
+   "visible": true
+  },
+  {
+   "id": "forecast",
+   "title": "Weather Forecast",
+   "category": "Dashboard",
+   "year": "2026",
+   "description": "Monochrome Weather Dashboard - full 24h chart, 4-day forecast, dark/light theme",
+   "url": "https://github.com/shaikhraheman295ltr-ui/forecast",
+   "type": "page",
+   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/forecast",
+   "visible": true
+  }
+ ]
+}
