@@ -36,6 +36,8 @@ const D = (VH / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 const ROOM = !SHOT && params.has('room');  // running on the CRT inside the room page
 const DPR_CAP = ROOM ? 1 : 1.25;           // the tube is small and soft by nature: extra pixels there are wasted work
 let DPR = SHOT ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, DPR_CAP);
+const LOW_GPU = !SHOT && ((navigator.hardwareConcurrency || 8) <= 4 || (matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) < 820));
+if (LOW_GPU) DPR = Math.min(DPR, 1); // weaker GPUs/phones: render at ≤1x pixels (grass/bloom look unchanged, just smoother)
 const SUN = (params.get('sun') ? new THREE.Vector3(...params.get('sun').split(',').map(Number)) : new THREE.Vector3(-0.80, 0.58, 0.17)).normalize(); // toward the sun: upper-left-front
 const T_SHOT = 4.2;
 // the hero composition is authored in a 1600 x 1000 frame; other viewports scale it

@@ -49,6 +49,7 @@ const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.02, 6
 const bar = document.querySelector('#loadbar i');
 const prog = { meta: 0, glb: 0, a: 0 };
 const showP = () => { bar.style.width = Math.round(4 + 172 * (prog.meta * 0.05 + prog.glb * 0.45 + prog.a * 0.5)) + 'px'; };
+const SMALL_TEX = innerWidth < 820; // phone-sized variants of the big renders: same picture, ~60% fewer bytes
 const texLoader = new THREE.TextureLoader();
 function loadTex(url) {
   return texLoader.loadAsync(url).then((t) => {
@@ -63,16 +64,16 @@ const gltfLoader = new GLTFLoader().setDRACOLoader(draco);
 const withTimeout = (p, ms, fb) => Promise.race([p, new Promise((res) => setTimeout(() => res(fb), ms))]);
 const [metaR, gltfR, texAR] = await Promise.allSettled([
   fetch('/room/room.json').then((r) => r.json()).then((m) => { prog.meta = 1; showP(); return m; }),
-  withTimeout(gltfLoader.loadAsync('/room/room.glb', (e) => { if (e.total) { prog.glb = e.loaded / e.total; showP(); } }).then((g) => { prog.glb = 1; showP(); return g; }), 25000, null),
-  withTimeout(loadTex('/room/projA.webp').then((t) => { prog.a = 1; showP(); return t; }), 25000, null),
+  withTimeout(gltfLoader.loadAsync('/room/room.glb?v=2', (e) => { if (e.total) { prog.glb = e.loaded / e.total; showP(); } }).then((g) => { prog.glb = 1; showP(); return g; }), 25000, null),
+  withTimeout(loadTex(SMALL_TEX ? '/room/projA-sm.webp?v=2' : '/room/projA.webp?v=2').then((t) => { prog.a = 1; showP(); return t; }), 25000, null),
 ]);
 const meta = metaR.status === 'fulfilled' ? metaR.value : await fetch('/room/room.json').then((r) => r.json());
 let gltf = gltfR.status === 'fulfilled' ? gltfR.value : null;
-if (!gltf) { try { gltf = await withTimeout(gltfLoader.loadAsync('/room/room.glb', (e) => { if (e.total) { prog.glb = e.loaded / e.total; showP(); } }).then((g) => { prog.glb = 1; showP(); return g; }), 20000, null); } catch (_) { gltf = null; } }
+if (!gltf) { try { gltf = await withTimeout(gltfLoader.loadAsync('/room/room.glb?v=2', (e) => { if (e.total) { prog.glb = e.loaded / e.total; showP(); } }).then((g) => { prog.glb = 1; showP(); return g; }), 20000, null); } catch (_) { gltf = null; } }
 const roomOk = !!gltf;
 if (!gltf) gltf = { scene: new THREE.Group() };
 let texA = texAR.status === 'fulfilled' ? texAR.value : null;
-if (!texA) { try { texA = await loadTex('/room/poster.webp'); prog.a = 1; showP(); } catch (_) { texA = null; } }
+if (!texA) { try { texA = await loadTex('/room/poster.webp?v=2'); prog.a = 1; showP(); } catch (_) { texA = null; } }
 if (!texA) { const c = document.createElement('canvas'); c.width = c.height = 2; c.getContext('2d').fillStyle = '#2a1d14'; c.getContext('2d').fillRect(0, 0, 2, 2); texA = new THREE.CanvasTexture(c); }
 
 function projector(c) {
@@ -163,7 +164,7 @@ const roomMat = new THREE.ShaderMaterial({
 const scr = document.createElement('canvas'); scr.width = 1024; scr.height = 768;
 const g = scr.getContext('2d');
 const scrTex = new THREE.CanvasTexture(scr); scrTex.colorSpace = THREE.SRGBColorSpace;
-const desk = new Image(); desk.src = '/room/desktop.webp';
+const desk = new Image(); desk.src = '/room/desktop.webp?v=2';
 let power = 0, bootT = -1;
 function roundRect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 let saver = false; const sv = { x: 300, y: 200, vx: 150, vy: 110, hue: 28 };
@@ -339,7 +340,7 @@ function loadFilm() {
   for (const dir of ['in', 'out']) {
     const v = document.createElement('video');
     v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.crossOrigin = 'anonymous';
-    v.src = `/room/push-${dir}.mp4`; v.load();
+    v.src = `/room/push-${dir}.mp4?v=2`; v.load();
     const tex = new THREE.VideoTexture(v); tex.colorSpace = THREE.NoColorSpace; tex.generateMipmaps = false; tex.minFilter = tex.magFilter = THREE.LinearFilter;
     films[dir] = { v, tex, mt: 0, seen: false };
   }
@@ -554,7 +555,7 @@ function party(msg) { glowMat.uniforms.uParty.value = 1; clearTimeout(partyT); p
 
 // lamp switch: the same seat render with the lamp off, loaded on first use
 let lampTarget = 1, lampCur = 1, offReq = null;
-function loadOff() { return offReq || (offReq = loadTex('/room/projA_off.webp').then((t) => { roomMat.uniforms.tAoff.value = t; roomMat.uniforms.uHasOff.value = 1; }).catch(() => { offReq = null; })); }
+function loadOff() { return offReq || (offReq = loadTex('/room/projA_off.webp?v=2').then((t) => { roomMat.uniforms.tAoff.value = t; roomMat.uniforms.uHasOff.value = 1; }).catch(() => { offReq = null; })); }
 function click() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext; click.ctx = click.ctx || new AC();
@@ -749,7 +750,7 @@ addEventListener('resize', () => {
   kick();
 });
 // the close-up render streams in behind the scenes; the zoom uses it as soon as it is there
-loadTex('/room/projB.webp').then((t) => { roomMat.uniforms.tB.value = t; roomMat.uniforms.uHasB.value = 1; kick(); }).catch(() => {});
+loadTex(SMALL_TEX ? '/room/projB-sm.webp?v=2' : '/room/projB.webp?v=2').then((t) => { roomMat.uniforms.tB.value = t; roomMat.uniforms.uHasB.value = 1; kick(); }).catch(() => {});
 setTimeout(loadOff, 4000);
 // The push-in films total ~4.7 MB and are only needed for the zoom: fetch them on first interaction
 // (pointer intent) or when the browser is idle, never competing with the first-frame assets.
