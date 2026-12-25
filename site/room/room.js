@@ -520,6 +520,7 @@ const tipOf = (k) => { const t = ACT[k].tip; return typeof t === 'function' ? t(
 function setHover(k, x, y) {
   if (k !== hover) {
     hover = k;
+    if (k === 'computer') ensureIframe(null); // preload the desktop behind the glass on intent, so the click reveals instantly (no black-screen wait)
     document.body.style.cursor = k ? 'pointer' : 'default';
     tip.textContent = k ? tipOf(k) : ''; tip.classList.toggle('on', !!k && !COARSE);
   }
@@ -660,7 +661,7 @@ function tellSite(target) {
   try { iframe.contentWindow.postMessage(m ? { kz: 'open', id: 'browser', args: { projectId: m[1] } } : { kz: 'open', id: target.id, args: target.args || null }, location.origin); } catch (_) {}
 }
 function ensureIframe(target) {
-  if (iframe) { if (target) { if (siteReady) tellSite(target); else queued = target; } return; }
+  if (iframe) { fitIframe(parseFloat(crt.style.width), parseFloat(crt.style.height)); if (target) { if (siteReady) tellSite(target); else queued = target; } return; }
   try { localStorage.setItem('kz.seen', '1'); } catch (_) {}
   iframe = document.createElement('iframe');
   fitIframe(parseFloat(crt.style.width), parseFloat(crt.style.height));
