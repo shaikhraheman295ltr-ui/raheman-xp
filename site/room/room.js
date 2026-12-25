@@ -59,12 +59,12 @@ function loadTex(url) {
 const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/draco/');
 const gltfLoader = new GLTFLoader().setDRACOLoader(draco);
 // One slow or failed asset must never strand the visitor on the poster: settle what we can, fall back
-// for the rest (poster.jpg texture / empty room kept behind the poster photo), and always reach the loop.
+// for the rest (poster.webp texture / empty room kept behind the poster photo), and always reach the loop.
 const withTimeout = (p, ms, fb) => Promise.race([p, new Promise((res) => setTimeout(() => res(fb), ms))]);
 const [metaR, gltfR, texAR] = await Promise.allSettled([
   fetch('/room/room.json').then((r) => r.json()).then((m) => { prog.meta = 1; showP(); return m; }),
   withTimeout(gltfLoader.loadAsync('/room/room.glb', (e) => { if (e.total) { prog.glb = e.loaded / e.total; showP(); } }).then((g) => { prog.glb = 1; showP(); return g; }), 25000, null),
-  withTimeout(loadTex('/room/projA.jpg').then((t) => { prog.a = 1; showP(); return t; }), 25000, null),
+  withTimeout(loadTex('/room/projA.webp').then((t) => { prog.a = 1; showP(); return t; }), 25000, null),
 ]);
 const meta = metaR.status === 'fulfilled' ? metaR.value : await fetch('/room/room.json').then((r) => r.json());
 let gltf = gltfR.status === 'fulfilled' ? gltfR.value : null;
@@ -72,7 +72,7 @@ if (!gltf) { try { gltf = await withTimeout(gltfLoader.loadAsync('/room/room.glb
 const roomOk = !!gltf;
 if (!gltf) gltf = { scene: new THREE.Group() };
 let texA = texAR.status === 'fulfilled' ? texAR.value : null;
-if (!texA) { try { texA = await loadTex('/room/poster.jpg'); prog.a = 1; showP(); } catch (_) { texA = null; } }
+if (!texA) { try { texA = await loadTex('/room/poster.webp'); prog.a = 1; showP(); } catch (_) { texA = null; } }
 if (!texA) { const c = document.createElement('canvas'); c.width = c.height = 2; c.getContext('2d').fillStyle = '#2a1d14'; c.getContext('2d').fillRect(0, 0, 2, 2); texA = new THREE.CanvasTexture(c); }
 
 function projector(c) {
@@ -163,7 +163,7 @@ const roomMat = new THREE.ShaderMaterial({
 const scr = document.createElement('canvas'); scr.width = 1024; scr.height = 768;
 const g = scr.getContext('2d');
 const scrTex = new THREE.CanvasTexture(scr); scrTex.colorSpace = THREE.SRGBColorSpace;
-const desk = new Image(); desk.src = '/room/desktop.jpg';
+const desk = new Image(); desk.src = '/room/desktop.webp';
 let power = 0, bootT = -1;
 function roundRect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 let saver = false; const sv = { x: 300, y: 200, vx: 150, vy: 110, hue: 28 };
@@ -554,7 +554,7 @@ function party(msg) { glowMat.uniforms.uParty.value = 1; clearTimeout(partyT); p
 
 // lamp switch: the same seat render with the lamp off, loaded on first use
 let lampTarget = 1, lampCur = 1, offReq = null;
-function loadOff() { return offReq || (offReq = loadTex('/room/projA_off.jpg').then((t) => { roomMat.uniforms.tAoff.value = t; roomMat.uniforms.uHasOff.value = 1; }).catch(() => { offReq = null; })); }
+function loadOff() { return offReq || (offReq = loadTex('/room/projA_off.webp').then((t) => { roomMat.uniforms.tAoff.value = t; roomMat.uniforms.uHasOff.value = 1; }).catch(() => { offReq = null; })); }
 function click() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext; click.ctx = click.ctx || new AC();
@@ -749,9 +749,14 @@ addEventListener('resize', () => {
   kick();
 });
 // the close-up render streams in behind the scenes; the zoom uses it as soon as it is there
-loadTex('/room/projB.jpg').then((t) => { roomMat.uniforms.tB.value = t; roomMat.uniforms.uHasB.value = 1; kick(); }).catch(() => {});
+loadTex('/room/projB.webp').then((t) => { roomMat.uniforms.tB.value = t; roomMat.uniforms.uHasB.value = 1; kick(); }).catch(() => {});
 setTimeout(loadOff, 4000);
-setTimeout(loadFilm, 1200);
+// The push-in films total ~4.7 MB and are only needed for the zoom: fetch them on first interaction
+// (pointer intent) or when the browser is idle, never competing with the first-frame assets.
+addEventListener('pointermove', loadFilm, { once: true });
+addEventListener('pointerdown', loadFilm, { once: true });
+if ('requestIdleCallback' in window) requestIdleCallback(() => loadFilm(), { timeout: 8000 });
+else setTimeout(loadFilm, 6000);
 setTimeout(() => radio.warm(), 6000);      // fetch the station list ahead of the first click on the radio
 window.__kzRoom = { get radio() { return radio.state; }, get dpr() { return DPR; }, get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
 
