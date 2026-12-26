@@ -13,6 +13,7 @@ import { createRadio } from './radio.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.has('shot');
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches; // no drift/film travel/animation for motion-sensitive users
 // The room is a 2800 px render: past roughly 1560 canvas pixels of height there is no more detail to show, only more
 // work for the graphics card (a 4K or Retina screen would otherwise draw three to four times the pixels for nothing).
 const pickDpr = () => (SHOT ? Math.min(devicePixelRatio, 2) : Math.min(devicePixelRatio, 2, Math.max(0.75, 1560 / innerHeight)));
@@ -473,7 +474,7 @@ const ACT = {
 ART.forEach((a, i) => { if (a.hot) ACT[a.hot] = { tip: a.t, run: () => openArt(i) }; });
 // easter eggs: small things around the room that answer back
 function getCv() {
-  const a = document.createElement('a'); a.href = '/room/Kshitiz_Mittal_CV.pdf'; a.download = 'Kshitiz_Mittal_CV.pdf'; a.target = '_blank'; a.rel = 'noopener';
+  const a = document.createElement('a'); a.href = '/room/Shaikh_Abdul_Raheman_Gaffar_CV.pdf'; a.download = 'Shaikh_Abdul_Raheman_Gaffar_CV.pdf'; a.target = '_blank'; a.rel = 'noopener';
   document.body.append(a); a.click(); a.remove(); seen('cv-download'); toast('CV.DOC saved to your downloads.');
 }
 let bearPokes = 0;
@@ -594,7 +595,7 @@ async function openLane() {
   body.textContent = '';
   body.append(el('h1', null, st.displayName || 'Shaikh Abdul Raheman Gaffar'), el('p', 'role', st.role || ''), el('p', 'about', st.about || ''));
   const row = el('div', 'row');
-  const cv = el('a', 'go primary', 'Download CV (PDF)'); cv.href = st.resumePdfUrl || '/room/Kshitiz_Mittal_CV.pdf'; cv.download = 'Kshitiz_Mittal_CV.pdf'; cv.target = '_blank'; cv.rel = 'noopener';
+  const cv = el('a', 'go primary', 'Download CV (PDF)'); cv.href = st.resumePdfUrl || '/room/Shaikh_Abdul_Raheman_Gaffar_CV.pdf'; cv.download = 'Shaikh_Abdul_Raheman_Gaffar_CV.pdf'; cv.target = '_blank'; cv.rel = 'noopener';
   cv.addEventListener('click', () => seen('cv-download'));
   row.append(cv);
   if (st.contactEmail) { const m = el('a', 'go', 'Email me'); m.href = 'mailto:' + st.contactEmail; row.append(m); }
@@ -697,8 +698,8 @@ function enter(fast, target) {
   camera.up.copy(UP); setFov(p.fov); camera.position.copy(p.pos); camera.lookAt(p.look); camera.updateMatrixWorld(); placeCrt();
   camera.up.copy(su); setFov(sf); camera.position.copy(sp); camera.quaternion.copy(sq); camera.updateMatrixWorld();
   ensureIframe(target);
-  const f = ZF ? null : startFilm('in', fast ? 2.4 : 1);
-  zoom = { t0: performance.now(), dur: fast ? 800 : 2000, from: f ? camPos0.clone() : camera.position.clone(), fromLook: lookTarget.clone(), to: p.pos, toLook: p.look, upFrom: camUp.clone(), upTo: UP, fovFrom: roomFov(), fovTo: p.fov, dir: 'in', film: f };
+  const f = (ZF || REDUCED) ? null : startFilm('in', fast ? 2.4 : 1);
+  zoom = { t0: performance.now(), dur: REDUCED ? 1 : (fast ? 800 : 2000), from: f ? camPos0.clone() : camera.position.clone(), fromLook: lookTarget.clone(), to: p.pos, toLook: p.look, upFrom: camUp.clone(), upTo: UP, fovFrom: roomFov(), fovTo: p.fov, dir: 'in', film: f };
   everZoomed = true; hit('update');
   kick();
 }
@@ -809,11 +810,11 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   const t = (now - t0) / 1000;
   if (bootT >= 0) { bootT += SHOT ? 6 : dt; power = Math.min(1, power + dt * 1.6); if (SHOT) power = 1; }
-  const wasSaver = saver; saver = !zoom && !zoomed && now - lastInput > 45000 && !lane.classList.contains('on') && !lb.classList.contains('on');
+  const wasSaver = saver; saver = !REDUCED && !zoom && !zoomed && now - lastInput > 45000 && !lane.classList.contains('on') && !lb.classList.contains('on');
   if (saver && !wasSaver) found('screensaver');
   drawScreen(dt); scrTex.needsUpdate = true;
-  crtMat.uniforms.uTime.value = t; crtMat.uniforms.uPower.value = power;
-  beamMat.uniforms.uTime.value = t; dustMat.uniforms.uTime.value = t; glowMat.uniforms.uTime.value = t; finish.uniforms.uTime.value = t;
+  crtMat.uniforms.uTime.value = REDUCED ? 0 : t; crtMat.uniforms.uPower.value = power;
+  beamMat.uniforms.uTime.value = REDUCED ? 0 : t; dustMat.uniforms.uTime.value = REDUCED ? 0 : t; glowMat.uniforms.uTime.value = REDUCED ? 0 : t; finish.uniforms.uTime.value = REDUCED ? 0 : t;
   if (pendingMove) { setHover(pick(pendingMove[0], pendingMove[1]), pendingMove[0], pendingMove[1]); pendingMove = null; }
   lampCur += (lampTarget - lampCur) * Math.min(1, dt * 14); if (Math.abs(lampTarget - lampCur) < 0.002) lampCur = lampTarget;
   roomMat.uniforms.uLamp.value = lampCur;
@@ -851,7 +852,7 @@ function frame(now) {
       } else { camera.up.copy(camUp); setFov(roomFov()); }
     }
   } else if (!zoomed) {
-    par.set(Math.sin(t * 0.21) * 0.010 + mouse.x * 0.028, Math.sin(t * 0.17 + 1.3) * 0.007 + mouse.y * 0.016, 0);
+    par.set(REDUCED ? 0 : Math.sin(t * 0.21) * 0.010 + mouse.x * 0.028, REDUCED ? 0 : Math.sin(t * 0.17 + 1.3) * 0.007 + mouse.y * 0.016, 0);
     camera.position.copy(camPos0).add(par); camera.lookAt(lookTarget);
   }
   const live = zoomed && !zoom && crt.classList.contains('on');

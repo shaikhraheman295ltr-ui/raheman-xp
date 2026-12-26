@@ -479,6 +479,8 @@ html[data-tod="night"] .clock { color: #d4e2ff; }
 @media (prefers-reduced-motion: reduce) {
   .kz-logo.turning .logo-spin, .flag-col { animation-duration: 6s; }
   .kz-start, .kz-ctx, .kz-balloon { animation: none; }
+  /* global: decorative animation/transitions become instant (JS-side motion freezes in main.js) */
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
 /* very short screens (the site running inside the room's CRT on a phone): compact side-by-side login */

@@ -38,6 +38,7 @@ const DPR_CAP = ROOM ? 1 : 1.25;           // the tube is small and soft by natu
 let DPR = SHOT ? Number(params.get('dpr') || 2) : Math.min(devicePixelRatio, DPR_CAP);
 const LOW_GPU = !SHOT && ((navigator.hardwareConcurrency || 8) <= 4 || (matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) < 820));
 if (LOW_GPU) DPR = Math.min(DPR, 1); // weaker GPUs/phones: render at ≤1x pixels (grass/bloom look unchanged, just smoother)
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches; // freeze sway/drift/grain for motion-sensitive users
 const SUN = (params.get('sun') ? new THREE.Vector3(...params.get('sun').split(',').map(Number)) : new THREE.Vector3(-0.80, 0.58, 0.17)).normalize(); // toward the sun: upper-left-front
 const T_SHOT = 4.2;
 // the hero composition is authored in a 1600 x 1000 frame; other viewports scale it
@@ -824,7 +825,7 @@ function setTimeOfDay(name, { instant = false, remember = true } = {}) {
   todTo = TOD[name]; todT0 = performance.now();
 }
 stage.onFrame((now) => {
-  stars.position.copy(camera.position); stars.material.uniforms.uTime.value = now / 1000; stars.material.uniforms.uDpr.value = DPR;
+  stars.position.copy(camera.position); stars.material.uniforms.uTime.value = REDUCED ? 0 : now / 1000; stars.material.uniforms.uDpr.value = DPR;
   if (disc.visible) { disc.position.copy(camera.position).addScaledVector(disc.userData.dir, 45000); disc.quaternion.copy(camera.quaternion); }
   if (!todFrom) return;
   const t = Math.min(1, (now - todT0) / TOD_MS), e = t * t * (3 - 2 * t);
@@ -933,14 +934,14 @@ function loop(now) {
   const dt = last ? Math.min(100, now - last) : 16.7;
   last = now;
   trackFrame(now, dt);
-  simT += dt / 1000;
+  if (!REDUCED) simT += dt / 1000;
   const t = T_SHOT + simT;
   // icon hover easing
   for (const o of iconObjs) {
     if (o.hover !== o.hoverT) { o.hover += (o.hoverT - o.hover) * Math.min(1, dt / 70); if (Math.abs(o.hover - o.hoverT) < 0.002) o.hover = o.hoverT; }
   }
   update(t);
-  for (const c of clouds) c.position.x += c.userData.drift * dt / 1000;
+  if (!REDUCED) for (const c of clouds) c.position.x += c.userData.drift * dt / 1000;
   // icon bob shadows refresh at ~15 Hz (anything else that moves marks the shadow dirty itself)
   shadowClock += dt;
   if (shadowClock > 1000 / SHADOW_HZ) { shadowClock = 0; shadowDirty = true; }
