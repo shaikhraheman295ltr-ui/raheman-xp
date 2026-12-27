@@ -31,7 +31,7 @@
    "description": "SATELLITE - scroll-driven footwear storefront built with Next.js, deployed on Vercel",
    "url": "https://satellite-storefront.vercel.app",
    "type": "page",
-   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/satellite-storefront",
+   "cover": "https://raheman-xp.vercel.app/data/covers/satellite-storefront.webp",
    "visible": true
   },
   {
@@ -43,7 +43,7 @@
    "url": "https://github.com/shaikhraheman295ltr-ui/gardenia",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/gardenia",
-   "visible": true
+   "visible": false
   },
   {
    "id": "red-rose",
@@ -54,7 +54,7 @@
    "url": "https://red-rose-python.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/red-rose",
-   "visible": true
+   "visible": false
   },
   {
    "id": "lavender-tulip",
@@ -65,7 +65,7 @@
    "url": "https://lavender-tulip.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/lavender-tulip",
-   "visible": true
+   "visible": false
   },
   {
    "id": "abdul-raheman-gaffar-portfolio",
@@ -76,7 +76,7 @@
    "url": "https://abdul-raheman-gaffar-portfolio.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/abdul-raheman-gaffar-portfolio",
-   "visible": true
+   "visible": false
   },
   {
    "id": "nokia-cloth-co",
@@ -87,7 +87,7 @@
    "url": "https://nokia-cloth-co.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/nokia-cloth-co",
-   "visible": true
+   "visible": false
   },
   {
    "id": "stargazer-lily",
@@ -98,7 +98,7 @@
    "url": "https://github.com/shaikhraheman295ltr-ui/stargazer-lily",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/stargazer-lily",
-   "visible": true
+   "visible": false
   },
   {
    "id": "portfolio-sarg",
@@ -109,7 +109,7 @@
    "url": "https://portfolio-sarg.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/portfolio-sarg",
-   "visible": true
+   "visible": false
   },
   {
    "id": "ar-developer-portfolio",
@@ -120,7 +120,7 @@
    "url": "https://prt-theta.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/ar-developer-portfolio",
-   "visible": true
+   "visible": false
   },
   {
    "id": "zeus-iron-gym",
@@ -130,7 +130,7 @@
    "description": "Premium brutalist gym website with video backgrounds, WebGL aurora, and GSAP animations",
    "url": "https://zeus-iron-gym.vercel.app",
    "type": "page",
-   "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/zeus-iron-gym",
+   "cover": "https://raheman-xp.vercel.app/data/covers/zeus-iron-gym.webp",
    "visible": true
   },
   {
@@ -142,7 +142,7 @@
    "url": "https://happy-birthday-tree-swart.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/happy-birthday-tree",
-   "visible": true
+   "visible": false
   },
   {
    "id": "keyforge-store",
@@ -153,7 +153,7 @@
    "url": "https://github.com/shaikhraheman295ltr-ui/keyforge-store",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/keyforge-store",
-   "visible": true
+   "visible": false
   },
   {
    "id": "spiderman-bnd",
@@ -164,7 +164,7 @@
    "url": "https://spiderman-bnd-nine.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/spiderman-bnd",
-   "visible": true
+   "visible": false
   },
   {
    "id": "news-website",
@@ -175,7 +175,7 @@
    "url": "https://news-website-luffy6.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/news-website",
-   "visible": true
+   "visible": false
   },
   {
    "id": "gravyaaard",
@@ -186,7 +186,7 @@
    "url": "https://gravyaaard.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/gravyaaard",
-   "visible": true
+   "visible": false
   },
   {
    "id": "aureon",
@@ -208,7 +208,7 @@
    "url": "https://drive-mad-game-neon.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/drive-mad-game",
-   "visible": true
+   "visible": false
   },
   {
    "id": "portfolio",
@@ -219,7 +219,7 @@
    "url": "https://portofolio3-chi.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/portfolio",
-   "visible": true
+   "visible": false
   },
   {
    "id": "nexus-dashboard",
@@ -230,7 +230,7 @@
    "url": "https://github.com/shaikhraheman295ltr-ui/nexus-dashboard",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/nexus-dashboard",
-   "visible": true
+   "visible": false
   },
   {
    "id": "police-chase",
@@ -241,7 +241,7 @@
    "url": "https://police-chase-two.vercel.app",
    "type": "page",
    "cover": "https://opengraph.githubassets.com/1/shaikhraheman295ltr-ui/police-chase",
-   "visible": true
+   "visible": false
   },
   {
    "id": "tempus",
