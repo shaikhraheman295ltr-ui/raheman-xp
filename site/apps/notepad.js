@@ -4,7 +4,7 @@ import { h, setupRoot, menubar, statusbar, msgbox, downloadBlob } from './projec
 const WELCOME = (name = 'Shaikh Abdul Raheman Gaffar', nick = 'Raheman') => `Welcome to ${nick} XP
 ${'='.repeat(`Welcome to ${nick} XP`.length)}
 
-Hi, I'm ${name} ("${nick}"), a PR, content and brand storytelling graduate based in Dundalk, Ireland.
+Hi, I'm ${name} ("${nick}"), a full-stack & frontend developer based in Latur, Maharashtra, India.
 
 If you're here to hire, double-click any of these on the desktop:
 

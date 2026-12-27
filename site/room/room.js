@@ -466,24 +466,24 @@ try { if (sessionStorage.getItem('kz.note') === '0') document.body.classList.add
 document.getElementById('note-x').addEventListener('click', (e) => { e.stopPropagation(); document.body.classList.add('note-off'); try { sessionStorage.setItem('kz.note', '0'); } catch (_) {} });
 
 const ART = [
-  { hot: 'poster_destress', src: 'poster-destress', t: 'It’s That Time of the Year', d: 'Pre-exam Destress campaign poster · DkIT Students’ Union' },
-  { hot: 'poster_ball', src: 'poster-ball', t: 'Enchanted Ball', d: 'Event poster · ESN DkIT' },
-  { hot: 'poster_reset', src: 'poster-reset', t: 'Reset in 60 seconds', d: 'Carousel cover · DkIT Students’ Union' },
-  { hot: 'drawing0', src: 'draw-2-breathe-in-a-box', t: 'Breathe in a box', d: 'Slide from “Reset in 60 seconds”' },
-  { hot: 'drawing1', src: 'draw-6-go-look-at-the-sky', t: 'Go look at the sky', d: 'Slide from “Reset in 60 seconds”' },
-  { hot: 'drawing2', src: 'draw-3-shake-it-out', t: 'Shake it out', d: 'Slide from “Reset in 60 seconds”' },
-  { hot: 'drawing3', src: 'draw-5-look-around', t: 'Look around', d: 'Slide from “Reset in 60 seconds”' },
-  { hot: 'drawing4', src: 'draw-8-do-it-together', t: 'Do it together', d: 'Slide from “Reset in 60 seconds”' },
-  { hot: 'mags', src: 'mag-2-everything-due', t: 'Everything due', d: 'Slide from the Destress campaign' },
-  { src: 'mag-5-start-small', t: 'Start small', d: 'Slide from the Destress campaign' },
-  { src: 'mag-6-not-alone', t: 'Not alone', d: 'Slide from the Destress campaign' },
+  { hot: 'poster_destress', src: 'poster-destress', t: 'It’s That Time of the Year', d: 'Campus campaign poster' },
+  { hot: 'poster_ball', src: 'poster-ball', t: 'Enchanted Ball', d: 'Event poster' },
+  { hot: 'poster_reset', src: 'poster-reset', t: 'Reset in 60 seconds', d: 'Carousel cover · Campus campaign' },
+  { hot: 'drawing0', src: 'draw-2-breathe-in-a-box', t: 'Breathe in a box', d: 'Campus wellbeing slide' },
+  { hot: 'drawing1', src: 'draw-6-go-look-at-the-sky', t: 'Go look at the sky', d: 'Campus wellbeing slide' },
+  { hot: 'drawing2', src: 'draw-3-shake-it-out', t: 'Shake it out', d: 'Campus wellbeing slide' },
+  { hot: 'drawing3', src: 'draw-5-look-around', t: 'Look around', d: 'Campus wellbeing slide' },
+  { hot: 'drawing4', src: 'draw-8-do-it-together', t: 'Do it together', d: 'Campus wellbeing slide' },
+  { hot: 'mags', src: 'mag-2-everything-due', t: 'Everything due', d: 'Campus campaign slide' },
+  { src: 'mag-5-start-small', t: 'Start small', d: 'Campus campaign slide' },
+  { src: 'mag-6-not-alone', t: 'Not alone', d: 'Campus campaign slide' },
 ];
 // the radio plays in the room (it does not send you to the computer): clips of my playlist, out of the left speaker
 const radio = createRadio({ say: (m) => toast(m) });
 const ACT = {
   computer: { tip: COARSE ? 'Tap to power on' : 'Power on the computer', run: () => enter(false) },
   boombox: { tip: () => (radio.on ? 'Turn the radio off' : 'Turn the radio on'), run: () => { if (!radio.toggle()) toast('Radio off.'); hover = null; } },
-  lanyard: { tip: 'Students’ Union: see my résumé', run: () => enter(false, { id: 'resume' }) },
+  lanyard: { tip: 'See my résumé', run: () => enter(false, { id: 'resume' }) },
   note0: { tip: 'Get in touch', run: () => enter(false, { id: 'contact' }) },
   note1: { tip: 'call mum', run: () => toast('Done. She says hi.') },
   camera: { tip: 'See my projects', run: () => enter(false, { id: 'projects' }) },
@@ -500,16 +500,16 @@ let bearPokes = 0;
 Object.assign(ACT, {
   bear: { tip: 'Hello', run: () => toast(++bearPokes >= 5 ? 'Okay, okay. He likes you.' : 'He has sat through every draft.') },
   trophy: { tip: 'Trophy', run: () => toast('Awarded for most browser tabs open at once.') },
-  globe: { tip: 'Globe', run: () => toast('Arunachal Pradesh to Dundalk. Long commute.') },
+  globe: { tip: 'Globe', run: () => toast('Latur to the world. Short commute to the keyboard.') },
   robot: { tip: 'Robot', run: () => { beep(); toast('BEEP. Portfolio compiled. Zero errors.'); } },
   alarm: { tip: 'What time is it?', run: () => toast(`It is ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Good moment to send an interview invite.`) },
   mug: { tip: 'Mug', run: () => toast('Empty. A deadline must be close.') },
   headphones: { tip: 'Put the headphones on', run: () => enter(false, { id: 'music', args: { shuffle: true } }) },
-  plant: { tip: 'Plant', run: () => toast('Still alive. I keep content calendars the same way.') },
+  plant: { tip: 'Plant', run: () => toast('Still alive and thriving.') },
   succulent: { tip: 'Succulent', run: () => toast('Low maintenance. High output.') },
   switch: { tip: 'Light switch', run: () => party('Party mode. Eight seconds only, this is a workplace.') },
   toybox: { tip: 'Toy box', run: () => toast('Old toys, new tricks.') },
-  backpack: { tip: 'Backpack', run: () => toast('Packed: camera, drone, laptop, charger. Always the charger.') },
+  backpack: { tip: 'Backpack', run: () => toast('Packed: laptop, charger, headphones. Always the charger.') },
 });
 for (let i = 0; i < 4; i++) ACT['car' + i] = { tip: 'Toy car', run: () => { beep(140, 0.25, 'sawtooth'); toast('Vroom.'); } };
 for (const [k, b] of Object.entries(meta.hot || {})) {
