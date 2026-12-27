@@ -684,6 +684,7 @@ function ensureIframe(target) {
   if (iframe) { fitIframe(parseFloat(crt.style.width), parseFloat(crt.style.height)); if (target) { if (siteReady) tellSite(target); else queued = target; } return; }
   try { localStorage.setItem('kz.seen', '1'); } catch (_) {}
   iframe = document.createElement('iframe');
+  if (!crt.style.width) sizeGlass(); // hover-preload may create the iframe before the glass was ever sized: size it at the parked pose first (a 0-size iframe bakes a broken desktop layout)
   fitIframe(parseFloat(crt.style.width), parseFloat(crt.style.height));
   iframe.src = siteUrl(target); iframe.title = 'Raheman XP portfolio'; iframe.allow = 'autoplay; encrypted-media; fullscreen; clipboard-write';
   crt.prepend(iframe);
@@ -703,6 +704,13 @@ addEventListener('message', (e) => {
     if (e.data.id === 'music' || e.data.id === 'media') radio.stop();      // the computer is about to play something itself
   }
 });
+// Size the glass area as it will be once parked (without moving the real camera), so the site inside loads at its real desktop size.
+function sizeGlass() {
+  const p = parkPose();
+  const sp = camera.position.clone(), sq = camera.quaternion.clone(), su = camera.up.clone(), sf = camera.fov;
+  camera.up.copy(UP); setFov(p.fov); camera.position.copy(p.pos); camera.lookAt(p.look); camera.updateMatrixWorld(); placeCrt();
+  camera.up.copy(su); setFov(sf); camera.position.copy(sp); camera.quaternion.copy(sq); camera.updateMatrixWorld();
+}
 function enter(fast, target) {
   if (zoom) return;
   target = target || (linkTarget && !usedLinkTarget ? linkTarget : null);
@@ -712,10 +720,7 @@ function enter(fast, target) {
   if (bootT < 0) { bootT = 0; power = 0.001; }
   hint.classList.remove('on'); lampTarget = 1; radio.duck(0.35);
   const p = parkPose();
-  // size the glass area first (as it will be once parked), so the site inside loads at its real desktop size
-  const sp = camera.position.clone(), sq = camera.quaternion.clone(), su = camera.up.clone(), sf = camera.fov;
-  camera.up.copy(UP); setFov(p.fov); camera.position.copy(p.pos); camera.lookAt(p.look); camera.updateMatrixWorld(); placeCrt();
-  camera.up.copy(su); setFov(sf); camera.position.copy(sp); camera.quaternion.copy(sq); camera.updateMatrixWorld();
+  sizeGlass(); // size the glass area first, so the site inside loads at its real desktop size
   ensureIframe(target);
   const f = (ZF || REDUCED) ? null : startFilm('in', fast ? 2.4 : 1);
   zoom = { t0: performance.now(), dur: REDUCED ? 1 : (fast ? 800 : 2000), from: f ? camPos0.clone() : camera.position.clone(), fromLook: lookTarget.clone(), to: p.pos, toLook: p.look, upFrom: camUp.clone(), upTo: UP, fovFrom: roomFov(), fovTo: p.fov, dir: 'in', film: f };
