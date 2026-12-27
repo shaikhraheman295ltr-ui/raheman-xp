@@ -16,7 +16,11 @@ const SHOT = params.has('shot');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches; // no drift/film travel/animation for motion-sensitive users
 // The room is a 2800 px render: past roughly 1560 canvas pixels of height there is no more detail to show, only more
 // work for the graphics card (a 4K or Retina screen would otherwise draw three to four times the pixels for nothing).
-const pickDpr = () => (SHOT ? Math.min(devicePixelRatio, 2) : Math.min(devicePixelRatio, 2, Math.max(0.75, 1560 / innerHeight)));
+const PIXEL_BUDGET = 2.1e6; // about 1920x1080: the most pixels drawn per frame
+const LADDER = [1, 0.8, 0.65]; // resolution steps for machines that cannot keep up
+let level = 0;
+const pickDpr = () => (SHOT ? Math.min(devicePixelRatio, 2)
+  : Math.min(devicePixelRatio, 2, Math.max(0.75, Math.min(1560 / innerHeight, Math.sqrt(PIXEL_BUDGET / (innerWidth * innerHeight))))) * LADDER[level]);
 let DPR = pickDpr();
 const MAX_FOV = 67;                                   // the seat render covers 72°, so every screen shape stays inside it
 const B = (a) => new THREE.Vector3(a[0], a[2], -a[1]); // Blender (x, y, z-up) -> three (x, y-up, z)
@@ -27,7 +31,7 @@ const linkP = SLUG ? fetch('/api/link?s=' + encodeURIComponent(SLUG)).then((r) =
 
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: SHOT });
+  renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: SHOT });
 } catch (e) {
   // No WebGL on this device: don't strand the visitor on the poster — say so, then hand over to the desktop.
   document.getElementById('loadbar').style.display = 'none';
@@ -128,8 +132,22 @@ const roomMat = new THREE.ShaderMaterial({
     }
     void main(){
       vec2 ua = vPa.xy / vPa.w * 0.5 + 0.5, ub = vPb.xy / vPb.w * 0.5 + 0.5;
-      vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));
       float ina = inside(ua, vPa.w), inb = inside(ub, vPb.w) * uHasB;
+      // Sitting in the chair the seat render is used as it is (see the end of main), so do not work out anything else.
+      float sit = ina * (1.0 - smoothstep(0.04, 0.09, distance(cameraPosition, uCa)));
+      float atB = inb * uMixB * (1.0 - smoothstep(0.003, 0.02, distance(cameraPosition, uCb)));
+      if (sit > 0.97 && atB < 0.001) {
+        vec2 s = clamp(ua, 0.001, 0.999);
+        vec3 c = texture2D(tA, s).rgb;
+        if (uHasOff > 0.5 && uLamp < 0.999) c = mix(texture2D(tAoff, s).rgb, c, uLamp);
+        if (uLip > 0.001) {
+          vec2 dd = abs(vW.xy - uScrC.xy) - uScrH; float o = max(dd.x, dd.y);
+          c *= 1.0 - uLip * 0.80 * (1.0 - smoothstep(0.007, 0.019, o)) * (1.0 - smoothstep(0.03, 0.07, abs(vW.z - uScrC.z)));
+        }
+        gl_FragColor = vec4(c, 1.0);
+        return;
+      }
+      vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));
       float ia = ina * seen(tDa, ua, vPa.w, slack(n, uCa, vPa.w, ${(2 * Math.tan(meta.camA.fov * Math.PI / 360) / 2048).toFixed(6)})), ib = inb * seen(tDb, ub, vPb.w, slack(n, uCb, vPb.w, ${(2 * Math.tan(meta.camB.fov * Math.PI / 360) / 2048).toFixed(6)}));
       vec2 ca2 = clamp(ua, 0.001, 0.999);
       vec3 ca = texture2D(tA, ca2).rgb;
@@ -401,6 +419,7 @@ const finish = new ShaderPass({
     }`,
 });
 composer.addPass(finish);
+bloom.setSize(innerWidth / 2, innerHeight / 2); // addPass() had reset it to full size
 
 // ---------------------------------------------------------------- handwriting on the sticky notes (blank in the render, so a note can greet a recruiter)
 const noteTex = [];
@@ -706,6 +725,7 @@ function enter(fast, target) {
 function leave() {
   if (zoom || !zoomed) return;
   zoomed = false; document.body.classList.remove('zoomed'); crt.classList.remove('on'); crtMat.uniforms.uBlank.value = 0; radio.duck(1);
+  if (iframe) { try { iframe.blur(); } catch (_) {} document.body.focus(); } // keys (Esc etc.) must reach the room again after the desktop had focus
   const f = ZF ? null : startFilm('out', 1.3);
   zoom = { t0: performance.now(), dur: 1500, from: camera.position.clone(), fromLook: screenCenter.clone(), to: camPos0.clone(), toLook: lookTarget.clone(), upFrom: UP, upTo: camUp.clone(), fovFrom: camera.fov, fovTo: roomFov(), dir: 'out', film: f };
   kick();
@@ -749,6 +769,7 @@ addEventListener('resize', () => {
   bloom.setSize(innerWidth / 2, innerHeight / 2); finish.uniforms.uRes.value.set(innerWidth, innerHeight); fitFov();
   if (zoomed) { const p = parkPose(); camera.up.copy(UP); setFov(p.fov); camera.position.copy(p.pos); camera.lookAt(p.look); camera.updateMatrixWorld(); placeCrt(); crtMat.uniforms.uBlank.value = 0; revealAt = performance.now() - 500; }
   else if (zoom) { zoom.fovTo = zoom.dir === 'in' ? parkPose().fov : roomFov(); }
+  if (lane.classList.contains('on') || lb.classList.contains('on')) composer.render(); // popup pause held the last frame: repaint once at the new size (research open item)
   kick();
 });
 // the close-up render streams in behind the scenes; the zoom uses it as soon as it is there
@@ -798,21 +819,43 @@ linkP.then((l) => {
 const ZF = Number(params.get('zf') || 0);   // debugging: hold the zoom part-way
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const t0 = performance.now();
-let last = t0, running = false, firstFrame = true, halfTick = false, lipCur = 0;
+let last = t0, running = false, firstFrame = true, lipCur = 0, scrKey = null, slowSum = 0, slowN = 0;
 const look = new THREE.Vector3(), par = new THREE.Vector3();
 setTimeout(() => { if (bootT < 0) { bootT = 0; power = 0.001; } }, SHOT ? 0 : 900);
 setTimeout(() => { if (!zoom && !zoomed) hint.classList.add('on'); }, 2400);
 function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
 function frame(now) {
-  // while the room just sits there (no pointer movement, no camera move) the slow drift, dust and twinkle are drawn at
-  // half rate: it looks the same and halves the load
-  if (!SHOT && !firstFrame && !zoom && !zoomed && now - lastInput > 1500 && (halfTick = !halfTick)) { requestAnimationFrame(frame); return; }
+  // at most 60 fps while the pointer moves and 30 when idle, also on 120/144 Hz screens
+  const idle = now - lastInput > 1500;
+  if (!SHOT && !firstFrame && !zoom) {
+    const covered = lane.classList.contains('on') || lb.classList.contains('on'); // a blurred popup is on top: hold the picture
+    if (covered) { last = now; requestAnimationFrame(frame); return; }
+    if (!zoomed && now - last < (idle ? 31 : 15)) { requestAnimationFrame(frame); return; }
+    if (!zoomed && now - t0 > 3000 && now - last < 250) {
+      slowSum += (now - last) / (idle ? 33.4 : 16.7); slowN++;
+      if (slowN >= 60) {
+        const avg = slowSum / slowN;
+        if (avg > 1.4) {
+          if (level < LADDER.length - 1) {
+            level++; DPR = pickDpr(); renderer.setPixelRatio(DPR); composer.setPixelRatio(DPR); bloom.setSize(innerWidth / 2, innerHeight / 2);
+            dustMat.uniforms.uDpr.value = DPR; glowMat.uniforms.uDpr.value = DPR;
+          } else bloom.enabled = false;
+        } else if (avg < 0.75 && level > 0) { // recovered: step quality back up (the patch never did)
+          level--; DPR = pickDpr(); renderer.setPixelRatio(DPR); composer.setPixelRatio(DPR); bloom.setSize(innerWidth / 2, innerHeight / 2);
+          dustMat.uniforms.uDpr.value = DPR; glowMat.uniforms.uDpr.value = DPR; bloom.enabled = true;
+        }
+        slowSum = 0; slowN = 0;
+      }
+    }
+  }
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   const t = (now - t0) / 1000;
   if (bootT >= 0) { bootT += SHOT ? 6 : dt; power = Math.min(1, power + dt * 1.6); if (SHOT) power = 1; }
   const wasSaver = saver; saver = !REDUCED && !zoom && !zoomed && now - lastInput > 45000 && !lane.classList.contains('on') && !lb.classList.contains('on');
   if (saver && !wasSaver) found('screensaver');
-  drawScreen(dt); scrTex.needsUpdate = true;
+  // redraw and re-upload the tube picture only while it is actually changing
+  const key = bootT >= 0 && (bootT < 4.1 || saver) ? now : bootT < 0 ? 'off' : desk.naturalWidth ? 'desk' : 'wait';
+  if (key !== scrKey) { scrKey = key; drawScreen(dt); scrTex.needsUpdate = true; }
   crtMat.uniforms.uTime.value = REDUCED ? 0 : t; crtMat.uniforms.uPower.value = power;
   beamMat.uniforms.uTime.value = REDUCED ? 0 : t; dustMat.uniforms.uTime.value = REDUCED ? 0 : t; glowMat.uniforms.uTime.value = REDUCED ? 0 : t; finish.uniforms.uTime.value = REDUCED ? 0 : t;
   if (pendingMove) { setHover(pick(pendingMove[0], pendingMove[1]), pendingMove[0], pendingMove[1]); pendingMove = null; }
