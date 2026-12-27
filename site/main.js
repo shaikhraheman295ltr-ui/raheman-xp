@@ -866,6 +866,7 @@ function setDPR(d) {
 
 let paused = true, rafId = 0, last = 0, t0 = performance.now();
 let simT = 0; // seconds of animation time (frozen while paused, so nothing jumps on resume)
+const glass = ROOM && window.parent !== window ? window.frameElement && window.frameElement.parentElement : null; // #crt in the room page
 function setPaused(p) {
   p = !!p;
   if (p === paused) return;
@@ -931,6 +932,9 @@ let shadowClock = 0;
 const SHADOW_HZ = 15;
 function loop(now) {
   rafId = requestAnimationFrame(loop);
+  // Inside the room the desktop can be loaded but not on the glass yet (hover preload, or after "Back to room"):
+  // draw nothing then, or it takes the frame time away from the room.
+  if (glass && !glass.classList.contains('on')) { last = 0; return; }
   const dt = last ? Math.min(100, now - last) : 16.7;
   last = now;
   trackFrame(now, dt);
